@@ -8,7 +8,7 @@ import javafx.scene.layout.VBox;
 
 public class PodiumView extends VBox {
 
-    public PodiumView(Animal premier, Animal deuxieme, Animal troisieme, Runnable onRestart) {
+    public PodiumView(Animal premier, Animal deuxieme, Animal troisieme, Runnable onPrepareNext, String classementGlobal) {
         setAlignment(Pos.CENTER);
         setSpacing(20);
         setStyle("-fx-padding: 30; -fx-background-color: rgba(255, 255, 255, 0.95); " +
@@ -35,23 +35,33 @@ public class PodiumView extends VBox {
 
         podiumContainer.getChildren().addAll(secondPlace, firstPlace, thirdPlace);
 
-        // Bouton relancer
-        Button restartButton = new Button("🔄 RELANCER UNE COURSE");
-        restartButton.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; " +
-                "-fx-background-color: #4CAF50; -fx-text-fill: white; " +
+        // Classement global
+        Label classementLabel = new Label(classementGlobal);
+        classementLabel.setStyle("-fx-font-size: 14px; -fx-font-family: 'Courier New', monospace; " +
+                "-fx-background-color: rgba(255,255,255,0.8); -fx-padding: 15; " +
+                "-fx-background-radius: 8; -fx-border-color: #FFD700; -fx-border-width: 2; -fx-border-radius: 8;");
+
+        // Bouton préparer nouvelle course
+        Button prepareButton = new Button("🎯 PRÉPARER UNE NOUVELLE COURSE");
+        prepareButton.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; " +
+                "-fx-background-color: #2196F3; -fx-text-fill: white; " +
                 "-fx-padding: 15 30; -fx-background-radius: 25; -fx-cursor: hand; " +
                 "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);");
-        restartButton.setOnMouseEntered(e -> restartButton.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; " +
-                "-fx-background-color: #45a049; -fx-text-fill: white; " +
-                "-fx-padding: 15 30; -fx-background-radius: 25; -fx-cursor: hand; " +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 3);"));
-        restartButton.setOnMouseExited(e -> restartButton.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; " +
-                "-fx-background-color: #4CAF50; -fx-text-fill: white; " +
-                "-fx-padding: 15 30; -fx-background-radius: 25; -fx-cursor: hand; " +
-                "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);"));
-        restartButton.setOnAction(e -> onRestart.run());
+        prepareButton.setOnMouseEntered(e -> {
+            prepareButton.setStyle("-fx-font-size: 17px; -fx-font-weight: bold; " +
+                    "-fx-background-color: #1976D2; -fx-text-fill: white; " +
+                    "-fx-padding: 15 30; -fx-background-radius: 25; -fx-cursor: hand; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 8, 0, 0, 3);");
+        });
+        prepareButton.setOnMouseExited(e -> {
+            prepareButton.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; " +
+                    "-fx-background-color: #2196F3; -fx-text-fill: white; " +
+                    "-fx-padding: 15 30; -fx-background-radius: 25; -fx-cursor: hand; " +
+                    "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 2);");
+        });
+        prepareButton.setOnAction(e -> onPrepareNext.run());
 
-        getChildren().addAll(titre, podiumContainer, restartButton);
+        getChildren().addAll(titre, podiumContainer, classementLabel, prepareButton);
     }
 
     private VBox createPodiumPlace(Animal animal, String position, String color, double height, String medal) {

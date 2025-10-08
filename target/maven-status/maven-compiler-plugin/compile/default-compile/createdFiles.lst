@@ -1,6 +1,7 @@
 com\matt\race\ArbitreThread.class
 com\matt\race\AnimalView.class
 com\matt\race\App.class
+com\matt\race\FormeView.class
 com\matt\race\ObstacleManager.class
 com\matt\race\Tortue$1.class
 com\matt\race\Animal$ObstacleEffect.class
@@ -15,5 +16,7 @@ com\matt\race\Obstacle$TypeObstacle.class
 com\matt\race\Obstacle.class
 com\matt\race\RaceManager.class
 com\matt\race\Cheval.class
+com\matt\race\ChampionnatManager.class
 com\matt\race\PodiumView.class
 com\matt\race\Lapin.class
+com\matt\race\EvenementView.class

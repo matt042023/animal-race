@@ -43,11 +43,6 @@ public class ObstacleManager {
             obstacles.add(new Obstacle(type, position));
         }
 
-        System.out.println("\n🚧 === OBSTACLES DE LA COURSE ===");
-        for (Obstacle obs : obstacles) {
-            System.out.println("   " + obs);
-        }
-        System.out.println();
     }
 
     /**

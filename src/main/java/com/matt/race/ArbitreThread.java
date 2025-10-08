@@ -20,11 +20,17 @@ public class ArbitreThread extends Thread {
     public void run() {
         try {
             while (!courseTerminee) {
-                List<Animal> classement = animaux.stream()
-                        .sorted(Comparator.comparingInt(Animal::getPosition).reversed())
-                        .collect(Collectors.toList());
+                if (!courseTerminee) {
+                    List<Animal> classement = animaux.stream()
+                            .sorted(Comparator.comparingInt(Animal::getPosition).reversed())
+                            .collect(Collectors.toList());
 
-                javafx.application.Platform.runLater(() -> classementView.update(classement));
+                    javafx.application.Platform.runLater(() -> {
+                        if (!courseTerminee) {
+                            classementView.update(classement);
+                        }
+                    });
+                }
                 Thread.sleep(1500);
             }
         } catch (InterruptedException e) {
@@ -34,5 +40,6 @@ public class ArbitreThread extends Thread {
 
     public void arreterCourse() {
         this.courseTerminee = true;
+        this.interrupt();
     }
 }

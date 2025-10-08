@@ -19,6 +19,10 @@ public final class Cheval extends Animal {
         super("Cheval", "🐎", manager, view, 4.0, 0.6, 0.6);
     }
 
+    public Cheval(RaceManager manager, AnimalView view, int formePredefinie) {
+        super("Cheval", "🐎", manager, view, 4.0, 0.6, 0.6, formePredefinie);
+    }
+
     @Override
     protected void executerComportement() {
         toursEnAllure++;
@@ -39,11 +43,11 @@ public final class Cheval extends Animal {
 
         // Changement d'allure
         if (allureActuelle == Allure.GALOP && toursEnAllure >= dureGalop) {
-            System.out.println("🐎 Cheval passe au trot");
+            logEvent("🏃", "Cheval passe au trot");
             allureActuelle = Allure.TROT;
             toursEnAllure = 0;
         } else if (allureActuelle == Allure.TROT && toursEnAllure >= dureTrot) {
-            System.out.println("🐎 Cheval reprend le galop !");
+            logEvent("💨", "Cheval reprend le galop !");
             allureActuelle = Allure.GALOP;
             toursEnAllure = 0;
         }

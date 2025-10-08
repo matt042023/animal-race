@@ -16,12 +16,15 @@ public class ClassementView extends VBox {
         setStyle("-fx-padding: 15; -fx-background-color: rgba(255,255,255,0.85); " +
                 "-fx-background-radius: 12; -fx-border-color: gold; -fx-border-radius: 12; " +
                 "-fx-border-width: 3; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0, 0, 3);");
+        setMinWidth(300);
+        setMaxWidth(300);
 
         titre = new Label("📊 CLASSEMENT EN DIRECT");
         titre.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4A148C;");
 
         contenu = new Label("En attente du départ...");
         contenu.setStyle("-fx-font-family: 'Courier New'; -fx-font-size: 14px; -fx-text-fill: #333;");
+        contenu.setWrapText(true);
 
         getChildren().addAll(titre, contenu);
     }

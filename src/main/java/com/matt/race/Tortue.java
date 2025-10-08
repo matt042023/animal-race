@@ -16,21 +16,34 @@ public final class Tortue extends Animal {
 
     public Tortue(RaceManager manager, AnimalView view) {
         super("Tortue", "🐢", manager, view, 3.0, 1.0, 1.0);
+        this.vitesseFixe = calculerVitesse();
+        this.pauseFixe = calculerPause();
+    }
 
+    public Tortue(RaceManager manager, AnimalView view, int formePredefinie) {
+        super("Tortue", "🐢", manager, view, 3.0, 1.0, 1.0, formePredefinie);
+        this.vitesseFixe = calculerVitesse();
+        this.pauseFixe = calculerPause();
+    }
+
+    private int calculerVitesse() {
         // Vitesse constante basée UNIQUEMENT sur la forme du jour
-        // Forme élevée = plus rapide
         if (formeDuJour >= 70) {
-            vitesseFixe = 4;      // 4 pas
-            pauseFixe = 200;      // 200ms
-            System.out.println("🐢 Tortue en EXCELLENTE forme : vitesse constante 4 pas/200ms");
+            return 4;      // 4 pas
         } else if (formeDuJour >= 40) {
-            vitesseFixe = 3;      // 3 pas
-            pauseFixe = 250;      // 250ms
-            System.out.println("🐢 Tortue en forme MOYENNE : vitesse constante 3 pas/250ms");
+            return 3;      // 3 pas
         } else {
-            vitesseFixe = 2;      // 2 pas
-            pauseFixe = 300;      // 300ms
-            System.out.println("🐢 Tortue en forme FAIBLE : vitesse constante 2 pas/300ms");
+            return 2;      // 2 pas
+        }
+    }
+
+    private int calculerPause() {
+        if (formeDuJour >= 70) {
+            return 200;      // 200ms
+        } else if (formeDuJour >= 40) {
+            return 250;      // 250ms
+        } else {
+            return 300;      // 300ms
         }
     }
 

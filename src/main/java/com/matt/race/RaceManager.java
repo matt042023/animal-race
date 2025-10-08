@@ -19,10 +19,12 @@ public class RaceManager {
     private ArbitreThread arbitre;
     private final ClassementView classementView;
     private final ObstacleManager obstacleManager;
+    private final EvenementView evenementView;
 
-    public RaceManager(VBox root, ClassementView classementView) {
+    public RaceManager(VBox root, ClassementView classementView, EvenementView evenementView) {
         this.root = root;
         this.classementView = classementView;
+        this.evenementView = evenementView;
         this.obstacleManager = new ObstacleManager();
     }
 
@@ -36,12 +38,25 @@ public class RaceManager {
         animauxFinis.clear();
         tousLesAnimaux = new ArrayList<>(animaux);
 
+        // Effacer les anciens événements
+        evenementView.clear();
+
         // Générer les obstacles
         obstacleManager.genererObstacles();
 
-        System.out.println("\n🏁 === DÉPART DE LA COURSE === 🏁\n");
+        evenementView.ajouterEvenement("🏁", "=== DÉPART DE LA COURSE ===");
 
+        // Afficher les obstacles générés
+        if (!obstacleManager.getObstacles().isEmpty()) {
+            evenementView.ajouterEvenement("🚧", "Obstacles placés sur la piste :");
+            for (Obstacle obs : obstacleManager.getObstacles()) {
+                evenementView.ajouterEvenement("  ", obs.toString());
+            }
+        }
+
+        // Connecter les animaux à la vue des événements
         for (Animal a : animaux) {
+            a.setEvenementView(evenementView);
             root.getChildren().add(a.getView());
             Thread t = new Thread(a);
             threads.add(t);
@@ -62,30 +77,25 @@ public class RaceManager {
             courseTerminee = true;
             animauxFinis.add(a);
 
+            System.out.println("🏁 VAINQUEUR DÉCLARÉ : " + a.getNom());
+
             if (arbitre != null) arbitre.arreterCourse();
 
             new Thread(() -> {
                 try {
                     Thread.sleep(1500);
 
-                    List<Animal> nonFinis = new ArrayList<>(tousLesAnimaux);
-                    nonFinis.removeAll(animauxFinis);
-                    nonFinis.sort(Comparator.comparingInt(Animal::getPosition).reversed());
-                    animauxFinis.addAll(nonFinis);
-
                     Platform.runLater(() -> {
+                        System.out.println("📢 Appel du callback pour afficher le podium");
                         a.getView().declareWinner();
                         classementView.setVisible(false);
 
-                        Animal premier = animauxFinis.get(0);
-                        Animal deuxieme = animauxFinis.size() > 1 ? animauxFinis.get(1) : premier;
-                        Animal troisieme = animauxFinis.size() > 2 ? animauxFinis.get(2) : deuxieme;
-
-                        PodiumView podium = new PodiumView(premier, deuxieme, troisieme, () -> {
-                            if (onRaceFinished != null) onRaceFinished.run();
-                        });
-
-                        root.getChildren().add(podium);
+                        if (onRaceFinished != null) {
+                            System.out.println("🎯 Exécution du callback onRaceFinished");
+                            onRaceFinished.run();
+                        } else {
+                            System.out.println("⚠️ Callback onRaceFinished est NULL !");
+                        }
                     });
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();

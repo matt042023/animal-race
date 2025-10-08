@@ -17,6 +17,10 @@ public final class Lapin extends Animal {
         super("Lapin", "🐇", manager, view, 5.0, 0.5, 0.8);
     }
 
+    public Lapin(RaceManager manager, AnimalView view, int formePredefinie) {
+        super("Lapin", "🐇", manager, view, 5.0, 0.5, 0.8, formePredefinie);
+    }
+
     @Override
     protected void executerComportement() {
         compteurMouvements++;
@@ -38,13 +42,13 @@ public final class Lapin extends Animal {
             // SPRINT
             int sprint = 6; // Toujours 6 pas
             int pause = 100 + random.nextInt(50); // 100-150ms
-            System.out.println("🐇 Lapin SPRINT (" + sprint + " pas) !");
+            logEvent("💨", "Lapin SPRINT (" + sprint + " pas) !");
             avancer(sprint, pause);
         } else {
             // PAUSE LONGUE
             int pas = 2;
             int pause = 450 + random.nextInt(200); // 450-650ms
-            System.out.println("🐇 Lapin fait une pause...");
+            logEvent("😴", "Lapin fait une pause...");
             avancer(pas, pause);
         }
     }

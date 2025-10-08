@@ -16,6 +16,7 @@ public sealed abstract class Animal implements Runnable permits Tortue, Lapin, C
     protected final Random random = new Random();
     protected final RaceManager manager;
     protected final AnimalView view;
+    protected EvenementView evenementView; // Pour envoyer les événements à l'UI
 
     // Nouvelles caractéristiques
     protected final int formeDuJour; // 0 à 100
@@ -26,6 +27,11 @@ public sealed abstract class Animal implements Runnable permits Tortue, Lapin, C
 
     protected Animal(String nom, String symbole, RaceManager manager, AnimalView view,
                      double vitesseBase, double endurance, double recuperation) {
+        this(nom, symbole, manager, view, vitesseBase, endurance, recuperation, -1);
+    }
+
+    protected Animal(String nom, String symbole, RaceManager manager, AnimalView view,
+                     double vitesseBase, double endurance, double recuperation, int formePredefinie) {
         this.nom = nom;
         this.symbole = symbole;
         this.manager = manager;
@@ -33,11 +39,7 @@ public sealed abstract class Animal implements Runnable permits Tortue, Lapin, C
         this.vitesseBase = vitesseBase;
         this.endurance = endurance;
         this.recuperation = recuperation;
-        this.formeDuJour = random.nextInt(101); // 0 à 100
-
-        System.out.println(symbole + " " + nom + " démarre en forme : " +
-            (formeDuJour < 40 ? "FAIBLE (" : formeDuJour < 70 ? "MOYENNE (" : "EXCELLENTE (") +
-            formeDuJour + ")");
+        this.formeDuJour = (formePredefinie >= 0 && formePredefinie <= 100) ? formePredefinie : random.nextInt(101);
     }
 
     @Override
@@ -59,6 +61,22 @@ public sealed abstract class Animal implements Runnable permits Tortue, Lapin, C
     }
 
     /**
+     * Définit la vue des événements
+     */
+    public void setEvenementView(EvenementView view) {
+        this.evenementView = view;
+    }
+
+    /**
+     * Envoie un événement à l'UI
+     */
+    protected void logEvent(String icone, String message) {
+        if (evenementView != null) {
+            evenementView.ajouterEvenement(icone, message);
+        }
+    }
+
+    /**
      * Logique de déplacement avec gestion des obstacles
      */
     protected void avancer(int pas, int pauseMs) {
@@ -71,8 +89,7 @@ public sealed abstract class Animal implements Runnable permits Tortue, Lapin, C
             pas = (int)(pas * effect.vitesseMultiplicateur);
             pauseMs += effect.pauseSupplementaire;
 
-            System.out.println(symbole + " " + nom + " rencontre " + obstacle.getType().getNom() +
-                " → " + effect.message);
+            logEvent("⚠️", nom + " rencontre " + obstacle.getType().getNom() + " → " + effect.message);
         }
 
         // Avancer
