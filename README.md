@@ -109,9 +109,15 @@ Le résultat final dépend de :
   - 🔴 Rouge : Forme faible (<40)
 - Bouton "▶ LANCER LA COURSE" pour démarrer
 
+![img.png](img.png)
+
 #### 2️⃣ **Phase de Compte à Rebours**
 - Animation "3... 2... 1... GO!"
 - Tous les threads démarrent simultanément après le "GO!"
+
+
+![img_1.png](img_1.png)
+![img_2.png](img_2.png)
 
 #### 3️⃣ **Phase de Course**
 - **Affichage visuel** : Chaque animal avance dans son couloir
@@ -122,10 +128,14 @@ Le résultat final dépend de :
   - Sprints et pauses (lapin)
   - Déclaration du vainqueur
 
+![img_3.png](img_3.png)
+
 #### 4️⃣ **Phase de Podium**
 - Affichage des 3 premières places (🥇🥈🥉)
 - **Classement global du championnat** : Nombre de victoires par animal
 - Bouton "🎯 PRÉPARER UNE NOUVELLE COURSE" pour relancer une manche
+
+![img_4.png](img_4.png)
 
 ### Conditions de Victoire
 
