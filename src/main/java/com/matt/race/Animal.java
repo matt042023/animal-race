@@ -1,0 +1,123 @@
+package com.matt.race;
+
+import javafx.application.Platform;
+import java.util.Random;
+
+/**
+ * Classe sealed représentant un animal de course.
+ * Utilise les sealed classes de Java 21 pour restreindre l'héritage.
+ */
+public sealed abstract class Animal implements Runnable permits Tortue, Lapin, Cheval {
+    protected final String nom;
+    protected final String symbole;
+    protected int position = 0;
+    protected int positionPrecedente = 0; // Pour détecter les obstacles
+    protected final int distanceTotale = 100;
+    protected final Random random = new Random();
+    protected final RaceManager manager;
+    protected final AnimalView view;
+
+    // Nouvelles caractéristiques
+    protected final int formeDuJour; // 0 à 100
+    protected double fatigue = 0; // Augmente avec l'effort
+    protected final double endurance; // Résistance à la fatigue
+    protected final double vitesseBase;
+    protected final double recuperation; // Vitesse de récupération
+
+    protected Animal(String nom, String symbole, RaceManager manager, AnimalView view,
+                     double vitesseBase, double endurance, double recuperation) {
+        this.nom = nom;
+        this.symbole = symbole;
+        this.manager = manager;
+        this.view = view;
+        this.vitesseBase = vitesseBase;
+        this.endurance = endurance;
+        this.recuperation = recuperation;
+        this.formeDuJour = random.nextInt(101); // 0 à 100
+
+        System.out.println(symbole + " " + nom + " démarre en forme : " +
+            (formeDuJour < 40 ? "FAIBLE (" : formeDuJour < 70 ? "MOYENNE (" : "EXCELLENTE (") +
+            formeDuJour + ")");
+    }
+
+    @Override
+    public void run() {
+        while (!manager.isCourseTerminee() && position < distanceTotale) {
+            positionPrecedente = position;
+
+            // Comportement spécifique de l'animal
+            executerComportement();
+
+            // Mise à jour visuelle
+            double progress = (double) position / distanceTotale;
+            Platform.runLater(() -> view.updateProgress(progress));
+        }
+
+        if (!manager.isCourseTerminee()) {
+            manager.declarerVainqueur(this);
+        }
+    }
+
+    /**
+     * Logique de déplacement avec gestion des obstacles
+     */
+    protected void avancer(int pas, int pauseMs) {
+        // Vérifier obstacle AVANT d'avancer
+        Obstacle obstacle = manager.getObstacleManager().verifierObstacle(position, distanceTotale);
+
+        if (obstacle != null) {
+            // Appliquer l'effet de l'obstacle
+            ObstacleEffect effect = gererObstacle(obstacle);
+            pas = (int)(pas * effect.vitesseMultiplicateur);
+            pauseMs += effect.pauseSupplementaire;
+
+            System.out.println(symbole + " " + nom + " rencontre " + obstacle.getType().getNom() +
+                " → " + effect.message);
+        }
+
+        // Avancer
+        position += pas;
+        if (position > distanceTotale) position = distanceTotale;
+
+        // Augmenter la fatigue
+        fatigue += pas * 0.5;
+
+        // Pause
+        try {
+            Thread.sleep(pauseMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /**
+     * Comportement spécifique de chaque animal
+     */
+    protected abstract void executerComportement();
+
+    /**
+     * Gère la réaction de l'animal à un obstacle
+     */
+    protected abstract ObstacleEffect gererObstacle(Obstacle obstacle);
+
+    /**
+     * Classe interne pour les effets d'obstacles
+     */
+    protected static class ObstacleEffect {
+        double vitesseMultiplicateur = 1.0;
+        int pauseSupplementaire = 0;
+        String message = "";
+
+        ObstacleEffect(double vitesseMulti, int pause, String msg) {
+            this.vitesseMultiplicateur = vitesseMulti;
+            this.pauseSupplementaire = pause;
+            this.message = msg;
+        }
+    }
+
+    public String getNom() { return nom; }
+    public String getSymbole() { return symbole; }
+    public AnimalView getView() { return view; }
+    public int getPosition() { return position; }
+    public int getFormeDuJour() { return formeDuJour; }
+}
